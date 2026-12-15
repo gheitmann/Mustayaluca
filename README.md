@@ -1,0 +1,61 @@
+# Mustayaluca for MediaPortal 1.39
+
+Unofficial port of the **Mustayaluca** skin (Psycho Reptile, Trevor, ltfearme,
+dlarge500; based on the work started by macardi) to MediaPortal 1.39, x86 and x64.
+A 1920x1080 skin with a dark, modern design and fanart home layouts.
+
+## Status
+
+| Item | Value |
+|---|---|
+| Version | **0.6.3** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
+| Package | `dist/Mustayaluca-0.6.3.0-MP139.mpe1` - 2199 files, 123.4 MB |
+| Resolution | 1920x1080 (`references.xml`, skin engine 1.4.0.0) - no scaling needed |
+| Verified in | MediaPortal 1.39 x64 and x86 (`Main: Skin is mustayaluca using theme Skin default`) |
+
+## What the port changes
+
+- **14 undefined font names** (`font11`, `font18`, `fontB14`, `TitanLight12`,
+  `TitanLight20`, `mediastream10/12c/12tc/14tc/10tc`, `dingbats`, `-`,
+  `#labelFont`, `#selectedFont`) added to `fonts.xml`; `font22` followed when
+  `common.time.settings.xml` was added.
+- **About 50 missing textures** mapped to Mustayaluca's own artwork (buttons,
+  list/submenu bars, progress bars, scrollbars, settings buttons, page arrows,
+  checkboxes, dialogs, defaults, overlays, MysFilms placeholders).
+- **25 oversized images** (1925x1085 overlays, etc.) scaled down to fit 1920 px.
+- Dead imports (`common.overlays.xml`, `common.overlays2.xml`) removed;
+  `titan.version.xml` and `common.time.settings.xml` added from Avalon (logo and
+  separator mapped to Mustayaluca textures).
+- Weather labels in `BasicHome.xml`, `myHome.xml`, `myHomePlugIns.xml` bound to
+  `plugin.isenabled(World Weather)` so "World Weather Lite" does not show raw
+  `#WorldWeather.*` tokens. The skin's own `WorldWeatherLite.xml` window is kept.
+- **`MustayalucaConfig.dll` is not installed** - it carries the same blocking
+  `Documents\Team MediaPortal\MediaPortalDirs.xml` lookup as AvalonConfig (frozen
+  client on 1.39). The `%Mustayaluca.*` conditions keep their default fallbacks.
+- **`MustayalucaEditor.dll` is x86 only.** On the x64 client MediaPortal skips it
+  (`BadImageFormatException` in the log); the skin renders its BasicHome with
+  menu, screen profile and submenu without it (verified). On x86 it loads.
+- Standalone helpers `MustayalucaEdit.exe` (+config), `SMPCheckSum.dll`,
+  `SMPMediaPortalRestart.exe` and the old `moving-pictures.exe` installer are not
+  shipped (moved to `tree/_disabled`).
+
+## Included binaries
+
+| File | Destination |
+|---|---|
+| `MustayalucaEditor.dll`, `SkinTranslations.dll` | `%Plugins%\process` |
+| `WebBrowser.dll` | `%Plugins%\windows` |
+| `Interop.SHDocVw.dll`, `microsoft.mshtml.dll` | `%Base%` |
+| `Scout Regular.ttf`, `ScoutCond Bold.ttf`, `Aeon Main.ttf`, `DroidSans.ttf`, `KasseUltraFLF.ttf` | `%Fonts%` |
+
+## Verification
+
+| Check | Result |
+|---|---|
+| Static audit against 1.39 | 401 XML, 0 parse errors, 0 unknown fonts, 1767 images, 0 images > 1920 px, 0 missing imports, 18 unresolved texture names (plugin windows only: Argus, MyFilms, movingpictures, NetflixAlpha, MyAnime3, logos) |
+| Client x64 | `Main: Skin is mustayaluca using theme Skin default`, Basic Home with carousel (MUSIC, SERIES, TV, MOVIES, VIDEOS) and TV submenu (TV GUIDE, RECORDING, SEARCH, SCHEDULED), 0 `SKIN: Missing`, no skin errors |
+| Client x86 | same, 0 `SKIN: Missing`; MustayalucaEditor.dll loads |
+
+Credits: Mustayaluca by Psycho Reptile, Trevor, ltfearme, dlarge500 (started by
+mcardi). Port and fixes by gheitmann. MediaPortal is a trademark of its
+respective owners.

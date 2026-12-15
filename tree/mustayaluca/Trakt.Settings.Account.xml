@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+	<id>87272</id>
+	<defaultcontrol>2</defaultcontrol>
+	<allowoverlay>no</allowoverlay>
+	<define>#header.label:#Trakt.Translation.AccountSetup.Label</define>
+	<define>#defaultcontrol:2</define>
+	<define>#defaultcontrol.onright:9996</define>
+	<controls>
+	
+		<import>Trakt.Common.xml</import>
+
+	<control>
+		<description>buttons</description>
+		<type>group</type>
+		<posX>402</posX>
+		<posY>230</posY>
+		<dimColor>ffffffff</dimColor>
+    <layout>StackLayout(0, Vertical, true)</layout>
+		
+			<control Style="SettingsCheckButtonWide">
+			<type>button</type>
+			<description>Create New Account</description>
+			<id>2</id>
+			<label>#Trakt.Translation.CreateNewAccount.Label</label>
+			<onup>17</onup>
+			<onright>#defaultcontrol.onright</onright>
+			<visible>!string.equals(#Trakt.Settings.Account.Dialog.Visible,true)</visible>
+		</control>
+		
+			<control Style="SettingsCheckButtonWide">
+			<description>Login to Existing Account</description>
+			<type>button</type>
+			<id>3</id>
+			<label>#Trakt.Translation.LoginExistingAccount.Label</label>
+			<onright>#defaultcontrol.onright</onright>
+			<visible>!string.equals(#Trakt.Settings.Account.Dialog.Visible,true)</visible>
+		</control>
+		
+			<control Style="SettingsCheckButtonWide">
+			<description>Disconnect Current Account</description>
+			<type>button</type>
+			<id>4</id>
+			<label></label>
+			<onright>#defaultcontrol.onright</onright>
+			<visible>!string.equals(#Trakt.Settings.Account.Dialog.Visible,true)</visible>
+		</control>
+				
+	</control>
+	
+		<import>common.overlay.home.xml</import>
+		<import>Trakt.AccountDialog.xml</import>
+		
+	</controls>
+</window>

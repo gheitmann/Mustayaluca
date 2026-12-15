@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>31</id>
+  <defaultcontrol>3</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <rememberLastFocusedControl>no</rememberLastFocusedControl>
+  <controls>
+	
+	<import>settings.menu.xml</import>	
+	<import>common.settings.xml</import>	
+	<import>common.time.settings.xml</import>  
+	
+    <control>
+      <description>group element</description>
+      <type>group</type>
+			<dimColor>ffffffff</dimColor>
+		
+      <control>
+        <description>Horizontal Speed label</description>
+        <type>label</type>
+        <id>1</id>
+        <posX>432</posX>
+        <posY>251</posY>
+        <label>1442</label>
+      </control>			
+      <control>
+        <description>Horizontal Speed select</description>
+        <type>spincontrol</type>
+        <id>2</id>
+        <posX>1135</posX>
+        <posY>251</posY>
+        <align>right</align>
+        <onup>3</onup>
+        <ondown>4</ondown>
+        <textcolor>FFFFFFFF</textcolor>
+      </control>
+			
+      <control>
+        <description>Vertical Speed label</description>
+        <type>label</type>
+        <id>1</id>
+        <posX>432</posX>
+        <posY>320</posY>
+        <label>1443</label>
+      </control>			
+      <control>
+        <description>Vertical Speed select</description>
+        <type>spincontrol</type>
+        <id>4</id>
+        <posX>1135</posX>
+        <posY>320</posY>
+        <align>right</align>
+        <onup>2</onup>
+        <ondown>5</ondown>
+        <textcolor>FFFFFFFF</textcolor>
+      </control>
+			
+      <!--List loop delay-->
+			
+      <control>
+        <description>List loop delay label</description>
+        <type>label</type>
+        <id>1</id>
+        <posX>432</posX>
+        <posY>389</posY>
+        <label>300136</label>
+      </control>			
+      <control>
+        <description>List loop delay</description>
+        <type>spincontrol</type>
+        <id>5</id>
+        <posX>1135</posX>
+        <posY>389</posY>
+        <align>right</align>
+        <onup>4</onup>
+        <ondown>3</ondown>
+        <textcolor>FFFFFFFF</textcolor>
+      </control>
+			
+      <control>
+        <description>FPS label</description>
+        <type>label</type>
+        <id>1</id>
+        <posX>432</posX>
+        <posY>458</posY>
+        <label>973</label>
+      </control>			
+      <control>
+        <description>FPS select</description>
+        <type>spincontrol</type>
+        <id>3</id>
+        <posX>1135</posX>
+        <posY>458</posY>
+        <align>right</align>
+        <onup>5</onup>
+        <ondown>2</ondown>
+        <textcolor>FFFFFFFF</textcolor>
+      </control>			
+      <control>
+        <description>currentFPS count</description>
+        <type>label</type>
+        <id>1</id>
+        <posX>877</posX>
+        <posY>458</posY>
+        <label>#fps</label>
+      </control>
+			
+      <control>
+        <description>Example label</description>
+        <type>label</type>
+        <id>1</id>
+        <posX>432</posX>
+        <posY>527</posY>
+        <width>711</width>
+        <label>675</label>
+      </control>
+			
+      <control>
+        <description>TagLine value</description>
+        <type>fadelabel</type>
+        <id>25</id>
+        <posX>432</posX>
+        <posY>595</posY>
+        <width>800</width>
+        <label>-</label>
+        <font>font12</font>
+      </control>
+			
+      <control>
+        <description>Description1</description>
+        <type>textboxscrollup</type>
+        <id>26</id>
+        <posX>432</posX>
+        <posY>655</posY>
+        <width>800</width>
+        <height>240</height>
+        <label>-</label>
+        <font>font12</font>
+      </control>
+			
+    </control>
+  </controls>
+</window>

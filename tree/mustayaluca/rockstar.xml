@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+	<id>47286</id>
+	<defaultcontrol>2</defaultcontrol>
+	<allowoverlay>no</allowoverlay>
+	<define>#useRandomMusicFanart:Yes</define>
+	<define>#usePlayFanart:Yes</define>
+	<define>#header.hover:hover_rockstar.png</define>		
+  <controls>
+  
+  <!--            :: BACKGROUND ::           	 -->
+	
+    <control>
+      <description>Default Background</description>
+      <type>image</type>
+      <id>1</id>
+      <texture>#header.hover</texture>
+      <width>1920</width>
+      <height>1080</height>
+			<shouldCache>true</shouldCache>					
+    </control>
+
+		<import>rockstar.autofanart.xml</import>
+
+		<control>
+			<description>Backdrop Overlay</description>
+			<type>image</type>
+			<id>0</id>
+			<posX>0</posX>
+			<posY>0</posY>
+			<width>1925</width>
+			<height>1085</height>
+			<texture>overlay_background.png</texture>
+		</control>
+
+		<control>
+			<description>Backdrop Overlay - Wide List View</description>
+			<type>image</type>
+			<id>0</id>
+			<posX>0</posX>
+			<posY>0</posY>
+			<width>1925</width>
+			<height>1085</height>
+			<texture>overlay_menu_widelist.png</texture>
+		</control>
+
+		<control>
+			<description>Backdrop Overlay Bar</description>
+			<type>image</type>
+			<id>0</id>
+			<posX>0</posX>
+			<posY>998</posY>
+			<width>1920</width>
+			<height>82</height>
+			<texture>overlay_bar_bottom.png</texture>
+			<visible>!facadeview.coverflow</visible>
+		</control>
+
+		<control Style="BigTitle">
+			<description>Page Title</description>
+			<type>label</type>
+			<id>0</id>
+			<posX>70</posX>
+			<posY>45</posY>
+			<width>1220</width>
+			<label>#Rockstar.PluginName</label>
+			<visible>!string.equals(#Rockstar.IsPlaying,true)</visible>
+		</control>
+
+		<control Style="Time">
+			<description>Date</description>
+			<type>label</type>
+			<id>0</id>
+			<posX>70</posX>
+			<posY>120</posY>
+			<label>#date / #time</label>
+		</control>
+
+		<control Style="DetailText">
+			<description>Number of Files Label</description>
+			<type>label</type>
+			<label>#(iif(and(neq(L(102012), #currentmodule), neq(L(102002), #currentmodule), neq(L(100100), #currentmodule), neq(L(100101), #currentmodule), neq(L(102015), #currentmodule), neq(L(101002), #currentmodule)), #itemcount, ' ')) #(iif(and(neq(L(102012), #currentmodule), neq(L(102002), #currentmodule), neq(L(100100), #currentmodule), neq(L(100101), #currentmodule), neq(L(102015), #currentmodule), neq(L(101002), #currentmodule)), #currentmodule, ' '))</label>
+			<posX>1850</posX>
+			<posY>1030</posY>
+			<width>425</width>
+			<align>right</align>
+			<visible>string.equals(#itemcount)+!string.equals(#itemcount,0)+!string.equals(#itemcount,1)</visible>
+		</control>
+
+		<control Style="BigTitle">
+			<description>Selected Index Label</description>
+			<type>label</type>
+			<id>1</id>
+			<posX>1850</posX>
+			<posY>45</posY>
+			<width>1220</width>
+			<align>right</align>
+			<label>#selectedindex/#itemcount</label>
+			<visible>string.equals(#selectedindex)+string.equals(#itemcount)+!string.equals(#itemcount,1)+!player.hasmedia</visible>
+		</control>
+		
+		<control>
+			<description>group element</description>
+			<type>group</type>
+			<animation effect="slide" time="250" start="-300,0" reversible="false">visible</animation>
+			<animation effect="slide" time="250" end="-300,0" reversible="false">hidden</animation>
+			<control>
+				<description>button group</description>
+				<type>group</type>
+				<posX>0</posX>
+				<posY>230</posY>
+				<layout>StackLayout(0, Vertical, true)</layout>
+				<animation effect="slide" time="250" start="-300,0" reversible="false">visible</animation>
+				<animation effect="slide" time="250" end="-300,0" reversible="false">hidden</animation>
+				
+				<control>
+					<id>2</id>
+					<description>Search Music</description>
+					<type>button</type>
+					<onright>200</onright>
+					<ondown>3</ondown>
+					<onup>17</onup>
+					<label>#SkinTranslation.Translations.Rockstar.search.Label</label>
+					<textalign>right</textalign>						
+				</control>
+				
+				<control>
+					<id>3</id>
+					<description>Default Playlist</description>
+					<type>button</type>
+					<onright>200</onright>
+					<onup>2</onup>
+					<ondown>4</ondown>
+					<label>#SkinTranslation.Translations.Rockstar.default.playlist.Label</label>
+					<textalign>right</textalign>						
+				</control>
+				
+				<control>
+					<id>4</id>
+					<description>Playlists</description>
+					<type>button</type>
+					<onright>200</onright>
+					<onup>3</onup>
+					<ondown>20</ondown>
+					<label>#SkinTranslation.Translations.Rockstar.playlists.Label</label>
+					<textalign>right</textalign>						
+				</control>
+				
+				<control>
+					<id>20</id>
+					<description>Popular Songs</description>
+					<type>button</type>
+					<onright>200</onright>
+					<onup>4</onup>
+					<ondown>1234</ondown>
+					<label>#SkinTranslation.Translations.Rockstar.popular.songs.Label</label>
+					<textalign>right</textalign>					
+				</control>
+				
+				<control>
+					<id>1234</id>
+					<description>Now Playing</description>
+					<type>button</type>
+					<hyperlink>510</hyperlink>
+					<onright>200</onright>
+					<onup>20</onup>
+					<ondown>32</ondown>
+					<label>4540</label>
+					<textalign>right</textalign>						
+				</control>
+				
+				<control>
+					<id>32</id>
+					<description>Shuffle on/off button</description>
+					<type>checkbutton</type>
+					<onright>200</onright>
+					<onup>1234</onup>
+					<ondown>30</ondown>
+					<label>191</label>
+					<textalign>right</textalign>	
+					<markalign>left</markalign>						
+				</control>
+				
+				<control>
+					<id>30</id>
+					<description>Repeat on/off button</description>
+					<type>checkbutton</type>
+					<onright>200</onright>
+					<onup>32</onup>
+					<ondown>40</ondown>					
+					<label>486</label>
+					<textalign>right</textalign>	
+					<markalign>left</markalign>				
+				</control>
+				
+				<control>
+					<id>40</id>
+					<description>Settings button</description>
+					<type>button</type>
+					<onright>200</onright>
+					<onup>30</onup>
+					<ondown>18</ondown>					
+					<label>Settings</label>
+					<textalign>right</textalign>	
+					<markalign>left</markalign>				
+				</control>
+				
+			</control>
+		</control>
+
+		<control>
+			<description>listscroller bg</description>
+			<type>image</type>
+			<id>1</id>
+			<posX>0</posX>
+			<posY>507</posY>
+			<width>70</width>
+			<height>67</height>
+			<texture>listscroller_bg.png</texture>
+			<colordiffuse>40ffffff</colordiffuse>
+			<visible>string.contains(#scrolling.up,yes)|string.contains(#scrolling.down,yes)</visible>
+			<animation effect="slide" start="-70,0" end="0,0" tween="quadratic" easing="in" time="250">Visible</animation>
+			<animation effect="slide" start="0,0" end="-70,0" tween="quadratic" easing="in" time="250">Hidden</animation>
+		</control>
+		
+		<control>
+			<type>label</type>
+			<id>1</id>
+			<posX>-3</posX>
+			<posY>510</posY>
+			<width>69</width>
+			<height>69</height>
+			<font>font7</font>
+			<textcolor>ffffffff</textcolor>
+			<label>#selecteditem.scrolllabel</label>
+			<visible>string.contains(#scrolling.up,yes)|string.contains(#scrolling.down,yes)</visible>
+			<align>center</align>
+			<valign>middle</valign>
+			<animation effect="slide" start="-70,0" end="0,0" tween="quadratic" easing="in" time="250">Visible</animation>
+			<animation effect="slide" start="0,0" end="-70,0" tween="quadratic" easing="in" time="250">Hidden</animation>
+		</control>
+		
+		<control>
+			<id>300</id>
+			<type>playlistcontrol</type>
+			<onleft>2</onleft>
+			<onright>2</onright>
+			<posX>402</posX>
+			<width>600</width>
+			<textXOff>18</textXOff>
+			<textYOff>18</textYOff>
+			<textXOff2>680</textXOff2>
+			<textYOff2>18</textYOff2>
+			<textXOff3>0</textXOff3>
+			<textYOff3>18</textYOff3>					
+			<IconXOff>15</IconXOff>
+			<IconYOff>15</IconYOff>
+      <itemWidth>40</itemWidth>
+      <itemHeight>40</itemHeight>			
+			<spinPosX>2000</spinPosX>
+			<spinCanFocus>no</spinCanFocus>
+			<upBtnXOffset>715</upBtnXOffset>
+			<downBtnXOffset>755</downBtnXOffset>
+			<deleteBtnXOffset>791</deleteBtnXOffset>
+		</control>
+
+		<control>
+			<id>200</id>
+			<description>Track listing</description>
+			<type>listcontrol</type>
+			<onleft>2</onleft>
+			<onright>2</onright>
+			<posX>402</posX>
+			<width>842</width>
+			<textXOff>18</textXOff>
+			<textYOff>18</textYOff>
+			<textXOff2>680</textXOff2>
+			<textYOff2>18</textYOff2>
+			<textXOff3>0</textXOff3>
+			<textYOff3>18</textYOff3>			 			
+			<textureFocus>list_narrow_focus.png</textureFocus>
+			<IconXOff>15</IconXOff>
+			<IconYOff>15</IconYOff>
+      <itemWidth>40</itemWidth>
+      <itemHeight>40</itemHeight>				
+			<spinPosX>2000</spinPosX>
+			<spinCanFocus>no</spinCanFocus>
+		</control>
+
+		<control>
+			<type>image</type>
+			<id>0</id>
+			<posX>1276</posX>
+			<posY>247</posY>
+			<width>450</width>
+			<height>480</height>
+			<texture>music_thumb_background_reflect.png</texture>
+			<visible>Control.HasThumb(10)</visible>
+		</control>
+
+		<control>
+			<id>10</id>
+			<type>image</type>
+			<posX>1321</posX>
+			<posY>292</posY>
+			<width>360</width>
+			<height>360</height>
+			<keepaspectratio>yes</keepaspectratio>
+			<centered>yes</centered>
+			<texture>-</texture>
+			<zoom>yes</zoom>
+		</control>
+
+		<control>
+			<type>image</type>
+			<id>0</id>
+			<posX>1276</posX>
+			<posY>247</posY>
+			<width>450</width>
+			<height>480</height>
+			<texture>music_thumb_background_reflect_overlay.png</texture>
+			<visible>Control.HasThumb(10)</visible>
+		</control>
+
+		<control Style="DetailTitle">
+			<description>Selected item Label</description>
+			<type>fadelabel</type>
+			<id>1</id>
+			<posX>1290</posX>
+			<posY>733</posY>
+			<width>200</width>
+			<label>484</label>
+			<visible>Control.HasThumb(10)</visible>
+			<animation effect="fade" time="150" reversible="false">visible</animation>
+		</control>
+
+		<control Style="DetailText">
+			<id>0</id>
+			<description>Artist Name</description>
+			<type>fadelabel</type>
+			<posX>1500</posX>
+			<posY>733</posY>
+			<width>400</width>
+			<label>#Rockstar.SelectedTrack.ArtistName</label>
+			<visible>Control.HasThumb(10)</visible>
+		</control>
+
+		<control Style="DetailTitle">
+			<description>Selected item Label</description>
+			<type>fadelabel</type>
+			<id>0</id>
+			<posX>1290</posX>
+			<posY>803</posY>
+			<width>200</width>
+			<label>483</label>
+			<visible>Control.HasThumb(10)+!string.equals(#currentmodule,Artists)</visible>
+			<animation effect="fade" time="150" reversible="false">visible</animation>
+		</control>
+
+		<control Style="DetailText">
+			<description>Selected item Label</description>
+			<type>fadelabel</type>
+			<id>0</id>
+			<posX>1500</posX>
+			<posY>803</posY>
+			<width>400</width>
+			<label>#Rockstar.SelectedTrack.AlbumName (#Rockstar.SelectedTrack.AlbumYear)</label>
+			<visible>Control.HasThumb(10)+!string.equals(#Rockstar.SelectedTrack.AlbumYear,unknown)+!string.equals(#currentmodule,Artists)</visible>
+			<animation effect="fade" time="150" reversible="false">visible</animation>
+		</control>
+
+		<control Style="DetailText">
+			<description>Selected item Label</description>
+			<type>fadelabel</type>
+			<id>0</id>
+			<posX>1500</posX>
+			<posY>803</posY>
+			<width>400</width>
+			<label>#year</label>
+			<label>#Rockstar.SelectedTrack.AlbumName</label>
+			<visible>Control.HasThumb(10)+string.equals(#Rockstar.SelectedTrack.AlbumYear,unknown)+!string.equals(#currentmodule,Artists)</visible>
+			<animation effect="fade" time="150" reversible="false">visible</animation>
+		</control>
+
+		<control Style="DetailTitle">
+			<description>Selected item Label</description>
+			<type>fadelabel</type>
+			<id>0</id>
+			<posX>1290</posX>
+			<posY>870</posY>
+			<width>200</width>
+			<label>#SkinTranslation.Translations.Rockstar.track.Label</label>
+			<visible>Control.HasThumb(10)+!string.equals(#currentmodule,Artists)+!string.equals(#currentmodule,Albums)</visible>
+			<animation effect="fade" time="150" reversible="false">visible</animation>
+		</control>
+
+		<control Style="DetailText">
+			<description>Selected item Label</description>
+			<type>fadelabel</type>
+			<id>0</id>
+			<posX>1500</posX>
+			<posY>870</posY>
+			<width>400</width>
+			<label>#Rockstar.SelectedTrack.TrackName</label>
+			<visible>Control.HasThumb(10)+!string.equals(#Rockstar.SelectedTrack.TrackName,)+!string.equals(#currentmodule,Artists)+!string.equals(#currentmodule,Albums)</visible>
+			<animation effect="fade" time="150" reversible="false">visible</animation>
+		</control>
+
+		<import>common.overlay.home.xml</import>
+
+	</controls>
+</window>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>1020</id>
+  <defaultcontrol>2</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+	<define>#header.label:897</define>
+  <rememberLastFocusedControl>no</rememberLastFocusedControl>
+  <controls>
+	
+	<import>settings.menu.xml</import>	
+	<import>common.settings.xml</import>	
+	<import>common.time.settings.xml</import>  
+	
+	<control>
+		<type>label</type>
+		<id>1</id>
+		<posX>432</posX>
+		<posY>251</posY>
+		<width>800</width>
+		<label>#(L(101021))/#(L(102900))</label>
+		<font>font3</font>
+    <textcolor>ffa9d0f7</textcolor>				
+	</control>
+	
+	<control Style="SettingsCheckButtonWide">
+    <description>Enable screen saver</description>
+    <type>checkbutton</type>
+    <id>2</id>
+    <label>300133</label>
+		<posX>402</posX>
+		<posY>299</posY>
+    <ondown>3</ondown>
+    <onup>5</onup>
+  </control>
+		
+  <control>
+    <description>Delay label</description>
+    <type>label</type>
+    <id>1</id>
+  	<posX>432</posX>
+		<posY>385</posY>
+    <label>355</label>
+		<font>font3</font>
+    <textcolor>ffa9d0f7</textcolor>		
+  </control>
+		
+  <control>
+    <description>Delay</description>
+    <type>spincontrol</type>
+    <id>3</id>
+  	<posX>432</posX>
+		<posY>456</posY>
+    <align>left</align>
+    <onup>2</onup>
+    <ondown>4</ondown>
+  </control>
+		
+		<control Style="SettingsCheckButtonWide">
+      <description>BurnIn</description>
+      <type>checkbutton</type>
+      <id>4</id>
+      <label>300134</label>
+  		<posX>402</posX>
+  		<posY>575</posY>
+      <onright>5</onright>
+      <onup>3</onup>
+    </control>
+		
+		<control Style="SettingsCheckButtonWide">
+      <description>Reduce framerate</description>
+      <type>checkbutton</type>
+      <id>5</id>
+      <label>300135</label>
+  		<posX>402</posX>
+  		<posY>644</posY>
+      <ondown>2</ondown>
+      <onup>4</onup>			
+    </control>
+		
+  </controls>
+</window>
