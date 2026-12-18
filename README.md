@@ -8,8 +8,8 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 
 | Item | Value |
 |---|---|
-| Version | **0.6.3** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
-| Package | `dist/Mustayaluca-0.6.3.0-MP139.mpe1` - 2199 files, 123.4 MB |
+| Version | **0.6.3.1** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
+| Package | `dist/Mustayaluca-0.6.3.1-MP139.mpe1` - 2199 files, 123.4 MB |
 | Resolution | 1920x1080 (`references.xml`, skin engine 1.4.0.0) - no scaling needed |
 | Verified in | MediaPortal 1.39 x64 and x86 (`Main: Skin is mustayaluca using theme Skin default`) |
 
@@ -32,9 +32,13 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 - **`MustayalucaConfig.dll` is not installed** - it carries the same blocking
   `Documents\Team MediaPortal\MediaPortalDirs.xml` lookup as AvalonConfig (frozen
   client on 1.39). The `%Mustayaluca.*` conditions keep their default fallbacks.
-- **`MustayalucaEditor.dll` is x86 only.** On the x64 client MediaPortal skips it
-  (`BadImageFormatException` in the log); the skin renders its BasicHome with
-  menu, screen profile and submenu without it (verified). On x86 it loads.
+- **`MustayalucaEditor.dll` is x86 only.** It is installed only on x86
+  (`PlatformTarget_x86` condition); on the x64 client it never loaded
+  (`BadImageFormatException` in the log), and the skin renders its BasicHome
+  with menu, screen profile and submenu without it (verified). On x86 it loads.
+- **`WebBrowser` plugin:** `Interop.SHDocVw.dll` is built as AnyCPU, so the
+  bundled `WebBrowser.dll` (GUIWindow, window 16002) loads in the x64 client;
+  the x86-only copy threw `BadImageFormatException` on every action there.
 - Standalone helpers `MustayalucaEdit.exe` (+config), `SMPCheckSum.dll`,
   `SMPMediaPortalRestart.exe` and the old `moving-pictures.exe` installer are not
   shipped (moved to `tree/_disabled`).
@@ -43,7 +47,7 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 
 | File | Destination |
 |---|---|
-| `MustayalucaEditor.dll`, `SkinTranslations.dll` | `%Plugins%\process` |
+| `MustayalucaEditor.dll` (x86 only), `SkinTranslations.dll` | `%Plugins%\process` |
 | `WebBrowser.dll` | `%Plugins%\windows` |
 | `Interop.SHDocVw.dll`, `microsoft.mshtml.dll` | `%Base%` |
 | `Scout Regular.ttf`, `ScoutCond Bold.ttf`, `Aeon Main.ttf`, `DroidSans.ttf`, `KasseUltraFLF.ttf` | `%Fonts%` |
@@ -55,6 +59,7 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 | Static audit against 1.39 | 401 XML, 0 parse errors, 0 unknown fonts, 1767 images, 0 images > 1920 px, 0 missing imports, 18 unresolved texture names (plugin windows only: Argus, MyFilms, movingpictures, NetflixAlpha, MyAnime3, logos) |
 | Client x64 | `Main: Skin is mustayaluca using theme Skin default`, Basic Home with carousel (MUSIC, SERIES, TV, MOVIES, VIDEOS) and TV submenu (TV GUIDE, RECORDING, SEARCH, SCHEDULED), 0 `SKIN: Missing`, no skin errors |
 | Client x86 | same, 0 `SKIN: Missing`; MustayalucaEditor.dll loads |
+| WebBrowser window (x64, x86) | `Window: MPWebBrowser.GUIWebBrowser init`, `Webbrowser: Open webbrowser with link: http://www.google.com`, 0 errors (x64) / baseline errors only (x86) |
 
 Credits: Mustayaluca by Psycho Reptile, Trevor, ltfearme, dlarge500 (started by
 mcardi). Port and fixes by gheitmann. MediaPortal is a trademark of its
