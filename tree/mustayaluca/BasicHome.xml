@@ -504,7 +504,7 @@
       <posY>921</posY>
       <posX>35</posX>
       <textcolor>ff6d6d6d</textcolor>
-      <label>#infoservice.feed.titles</label>
+      <label>#WorldNews.NewsTicker</label>
       <wrapString> :: </wrapString>
       <visible>![control.HasFocus(1702)|control.hasfocus(1802)|control.hasfocus(1902)|control.isvisible(30000)|control.HasFocus(1703)|control.hasfocus(1803)|control.hasfocus(1903)|control.isvisible(40000)|control.HasFocus(1704)|control.hasfocus(1804)|control.hasfocus(1904)|control.isvisible(50000)|control.HasFocus(1705)|control.hasfocus(1805)|control.hasfocus(1905)|control.isvisible(60000)|control.HasFocus(1708)|control.hasfocus(1808)|control.hasfocus(1908)|control.isvisible(90000)]</visible>
       <animation effect="slide" start="0,41" end="0,0" time="250" acceleration="-0.1" reversible="false">visible</animation>
@@ -519,7 +519,7 @@
       <posY>962</posY>
       <posX>35</posX>
       <textcolor>ff6d6d6d</textcolor>
-      <label>#infoservice.feed.titles</label>
+      <label>#WorldNews.NewsTicker</label>
       <wrapString> :: </wrapString>
       <visible>control.HasFocus(1702)|control.hasfocus(1802)|control.hasfocus(1902)|control.isvisible(30000)|control.HasFocus(1703)|control.hasfocus(1803)|control.hasfocus(1903)|control.isvisible(40000)|control.HasFocus(1704)|control.hasfocus(1804)|control.hasfocus(1904)|control.isvisible(50000)|control.HasFocus(1705)|control.hasfocus(1805)|control.hasfocus(1905)|control.isvisible(60000)|control.HasFocus(1708)|control.hasfocus(1808)|control.hasfocus(1908)|control.isvisible(90000)</visible>
       <animation effect="slide" start="0,-41" end="0,0" time=" 250" acceleration=" -0.1" reversible="false">visible</animation>

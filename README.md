@@ -8,8 +8,8 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 
 | Item | Value |
 |---|---|
-| Version | **0.6.3.1** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
-| Package | `dist/Mustayaluca-0.6.3.1-MP139.mpe1` - 2199 files, 123.4 MB |
+| Version | **0.6.3.2** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
+| Package | `dist/Mustayaluca-0.6.3.2-MP139.mpe1` - 2199 files |
 | Resolution | 1920x1080 (`references.xml`, skin engine 1.4.0.0) - no scaling needed |
 | Verified in | MediaPortal 1.39 x64 and x86 (`Main: Skin is mustayaluca using theme Skin default`) |
 
@@ -29,6 +29,8 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 - Weather labels in `BasicHome.xml`, `myHome.xml`, `myHomePlugIns.xml` bound to
   `plugin.isenabled(World Weather)` so "World Weather Lite" does not show raw
   `#WorldWeather.*` tokens. The skin's own `WorldWeatherLite.xml` window is kept.
+- Basic Home feed ticker uses `#WorldNews.NewsTicker` so the ticker is populated
+  when Info Service is not installed.
 - **`MustayalucaConfig.dll` is not installed** - it carries the same blocking
   `Documents\Team MediaPortal\MediaPortalDirs.xml` lookup as AvalonConfig (frozen
   client on 1.39). The `%Mustayaluca.*` conditions keep their default fallbacks.
