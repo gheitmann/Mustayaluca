@@ -8,8 +8,8 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 
 | Item | Value |
 |---|---|
-| Version | **0.6.3.2** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
-| Package | `dist/Mustayaluca-0.6.3.2-MP139.mpe1` - 2199 files |
+| Version | **0.6.3.3** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
+| Package | `dist/Mustayaluca-0.6.3.3-MP139.mpe1` - 2632 files |
 | Resolution | 1920x1080 (`references.xml`, skin engine 1.4.0.0) - no scaling needed |
 | Verified in | MediaPortal 1.39 x64 and x86 (`Main: Skin is mustayaluca using theme Skin default`) |
 
@@ -44,6 +44,12 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 - Standalone helpers `MustayalucaEdit.exe` (+config), `SMPCheckSum.dll`,
   `SMPMediaPortalRestart.exe` and the old `moving-pictures.exe` installer are not
   shipped (moved to `tree/_disabled`).
+- **Plugin layouts and media are skin-owned:** 433 plugin layouts and media files
+  that plugin packages used to install under `%Skin%\mustayaluca` are now shipped by
+  the skin package (`movingpictures.xml` and `TVSeries.xml` carry the plugins'
+  invisible compatibility stub controls). Plugin packages can drop their Mustayaluca
+  copies; 4 plugins still log missing control ids from the skin's own older layouts
+  (MPEIPlugin, MyFilms, ShowTimes, WorldClock).
 
 ## Included binaries
 
@@ -62,6 +68,7 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 | Client x64 | `Main: Skin is mustayaluca using theme Skin default`, Basic Home with carousel (MUSIC, SERIES, TV, MOVIES, VIDEOS) and TV submenu (TV GUIDE, RECORDING, SEARCH, SCHEDULED), 0 `SKIN: Missing`, no skin errors |
 | Client x86 | same, 0 `SKIN: Missing`; MustayalucaEditor.dll loads |
 | WebBrowser window (x64, x86) | `Window: MPWebBrowser.GUIWebBrowser init`, `Webbrowser: Open webbrowser with link: http://www.google.com`, 0 errors (x64) / baseline errors only (x86) |
+| Plugin window sweep (x64, x86) | 56/56 plugin windows open, 0 skin errors; 4 plugins log missing control ids from the skin's older layouts |
 
 Credits: Mustayaluca by Psycho Reptile, Trevor, ltfearme, dlarge500 (started by
 mcardi). Port and fixes by gheitmann. MediaPortal is a trademark of its

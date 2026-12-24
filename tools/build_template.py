@@ -15,7 +15,7 @@ ORIGINAL = os.path.join(ROOT, "_incoming", "Mustayaluca.zip")
 OUT = os.path.join(ROOT, "packaging", "template.xml")
 NS = uuid.UUID("c3e1a7d2-4b58-4f69-9a0d-2e7c1b5f8d64")
 SKIN_DEST = r"%Skin%\mustayaluca"
-VERSION = (0, 6, 3, 1)
+VERSION = (0, 6, 3, 3)
 X86_ONLY = {"mustayalucaeditor.dll"}
 
 
@@ -80,7 +80,7 @@ def main() -> None:
     root.append(original_sections())
 
     general = ET.SubElement(root, "GeneralInfo")
-    ET.SubElement(general, "Name").text = "Mustayaluca 0.6.3.1 (MP 1.39)"
+    ET.SubElement(general, "Name").text = "Mustayaluca 0.6.3.3 (MP 1.39)"
     ET.SubElement(general, "Id").text = str(NS)
     ET.SubElement(general, "Author").text = "Psycho Reptile, Trevor, ltfearme, dlarge500; 1.39 port by gheitmann"
     ET.SubElement(general, "HomePage").text = "https://github.com/gheitmann/Mustayaluca"
@@ -92,6 +92,9 @@ def main() -> None:
         "screen profiles. Unofficial MediaPortal 1.39 port (x86 and x64), original by "
         "Psycho Reptile, Trevor, ltfearme and dlarge500.")
     ET.SubElement(general, "VersionDescription").text = (
+        "0.6.3.3: plugin layouts and media that plugin packages used to install under "
+        "%Skin%\\mustayaluca are now part of the skin package; the missing plugin payloads "
+        "were added and two plugin layouts received the plugins' compatibility stub controls. "
         "0.6.3.1: Interop.SHDocVw.dll is built as AnyCPU so the bundled WebBrowser plugin loads "
         "in the MediaPortal 1.39 x64 client; MustayalucaEditor.dll (x86-only) is only installed "
         "on x86. "
