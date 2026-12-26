@@ -113,15 +113,3 @@ Package 0.6.3.9 rebuilt with the replaced layout member(s); bytes otherwise iden
 Round-2 plugin layout fixes for MediaPortal 1.39: `SleepControl.xml`, `mpNZB.xml`. Control types in the plugin-owned [SkinControl] layouts match the classes the plugins cast to, missing textures are shipped by the skin, SleepControl (window 3360) and HTPCInfoSummary carry the controls the plugins bind.
 
 Package 0.6.4.0 rebuilt with the replaced/added payload members; bytes otherwise identical to the previous package. Retested in both portable clients after the round-2 fixes; see mp-tools/final-verification for the per-case evidence.
-
-<!-- final-verification-screenshots -->
-## Screenshots
-
-Curated screenshots from the MediaPortal 1.39 end-to-end verification (Mustayaluca, x64, seeded test data):
-
-| Skin | View | Screenshot |
-| --- | --- | --- |
-| Apollo | Main window | ![Mustayaluca – Apollo – Main window](docs/screenshots/x64-Apollo-main-01.png) |
-| Apollo | Interaction state | ![Mustayaluca – Apollo – Interaction state](docs/screenshots/x64-Apollo-interact-02.png) |
-| Ares | Main window | ![Mustayaluca – Ares – Main window](docs/screenshots/x64-Ares-main-01.png) |
-| Ares | Interaction state | ![Mustayaluca – Ares – Interaction state](docs/screenshots/x64-Ares-interact-02.png) |
