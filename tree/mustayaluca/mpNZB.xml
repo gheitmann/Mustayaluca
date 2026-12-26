@@ -9,7 +9,7 @@
 	
     <control>
       <description>Default Background</description>
-      <type>image</type>
+      <type>button</type>
       <id>1</id>
       <texture>#header.hover</texture>
       <width>1920</width>
