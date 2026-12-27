@@ -123,3 +123,11 @@ Curated fullscreen screenshots from the MediaPortal 1.39 end-to-end verification
 | --- | --- | --- |
 | Mustayaluca | WorldWeather main window | ![Mustayaluca - Mustayaluca - WorldWeather main window](docs/screenshots/x64-Mustayaluca-main-01.png) |
 | Mustayaluca | WorldWeather interaction state | ![Mustayaluca - Mustayaluca - WorldWeather interaction state](docs/screenshots/x64-Mustayaluca-interact-02.png) |
+
+## MediaPortal 1.39 REVIEW baseline fixes (0.6.4.1)
+
+MediaPortal 1.39 skin layout fix.
+
+* Add `SkinInfo.xml` (window 7982, MediaPortal.Plugins.mySkinInfo.GUISkinInfo) with the contract controls 0, 1, 2 and 3 (skin info page with Back control). The skin previously had no layout for window 7982, so the plugin window fell back to the missing-skin-file screen.
+* Package 0.6.4.1 rebuilt with the added payload member; all other bytes unchanged.
+* Retested in both portable MediaPortal 1.39 clients (x64/x86); the SkinInfo window opens with the skin info page and Escape returns to Basic Home.
