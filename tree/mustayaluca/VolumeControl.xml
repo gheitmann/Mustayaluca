@@ -66,5 +66,19 @@
       <align>left</align>
       <label>-</label>
     </control>
+    <control>
+      <description>mute state</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>96</posX>
+      <posY>600</posY>
+      <width>1728</width>
+      <height>120</height>
+      <font>font22</font>
+      <textcolor>ffff4040</textcolor>
+      <align>center</align>
+      <label>Muted</label>
+      <visible>string.equals(#VolumeControl.Muted,true)</visible>
+    </control>
   </controls>
 </window>
