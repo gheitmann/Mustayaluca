@@ -22,7 +22,7 @@
 		<control>
 			<description>Backdrop Overlay</description>
 			<type>image</type>
-			<id>1</id>
+			<id>0</id>
 			<posX>0</posX>
 			<posY>0</posY>
 			<width>1925</width>
@@ -33,7 +33,7 @@
 		<control>
 			<description>Backdrop Overlay</description>
 			<type>image</type>
-			<id>1</id>
+			<id>0</id>
 			<posX>0</posX>
 			<posY>0</posY>
 			<width>1925</width>
@@ -44,7 +44,7 @@
 		<control>
 			<description>Backdrop Overlay Bar</description>
 			<type>image</type>
-			<id>1</id>
+			<id>0</id>
 			<posX>0</posX>
 			<posY>998</posY>
 			<width>1920</width>
@@ -92,7 +92,7 @@
     <control>
       <description>Background Frame</description>
       <type>image</type>
-      <id>1</id>
+      <id>0</id>
       <posX>267</posX>
       <posY>216</posY>
       <width>300</width>
@@ -180,7 +180,7 @@
     <control>
       <description>Background Frame</description>
       <type>image</type>
-      <id>1</id>
+      <id>0</id>
       <posX>820</posX>
       <posY>216</posY>
       <width>300</width>
@@ -268,7 +268,7 @@
     <control>
       <description>Background Frame</description>
       <type>image</type>
-      <id>1</id>
+      <id>0</id>
       <posX>1365</posX>
       <posY>216</posY>
       <width>300</width>
@@ -356,7 +356,7 @@
     <control>
       <description>Background Frame</description>
       <type>image</type>
-      <id>1</id>
+      <id>0</id>
       <posX>265</posX>
       <posY>616</posY>
       <width>300</width>
@@ -443,7 +443,7 @@
     <control>
       <description>Background Frame</description>
       <type>image</type>
-      <id>1</id>
+      <id>0</id>
       <posX>820</posX>
       <posY>616</posY>
       <width>300</width>
@@ -531,7 +531,7 @@
     <control>
       <description>Background Frame</description>
       <type>image</type>
-      <id>1</id>
+      <id>0</id>
       <posX>1365</posX>
       <posY>616</posY>
       <width>300</width>
@@ -619,7 +619,7 @@
     <control>
       <description>Background Frame</description>
       <type>image</type>
-      <id>1</id>
+      <id>0</id>
       <posX>2765</posX>
       <posY>216</posY>
       <width>300</width>
