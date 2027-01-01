@@ -16,8 +16,8 @@ A 1920x1080 skin with a dark, modern design and fanart home layouts.
 
 | Item | Value |
 |---|---|
-| Version | **0.6.3.4** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
-| Package | `dist/Mustayaluca-0.6.3.4-MP139.mpe1` - 2632 files |
+| Version | **0.6.4.2** (port of Mustayaluca 0.6.2.0, 12.01.2014) |
+| Package | `dist/Mustayaluca-0.6.4.2-MP139.mpe1` - 2633 payload files, 131,675,694 bytes |
 | Resolution | 1920x1080 (`references.xml`, skin engine 1.4.0.0) - no scaling needed |
 | Verified in | MediaPortal 1.39 x64 and x86 (`Main: Skin is mustayaluca using theme Skin default`) |
 
