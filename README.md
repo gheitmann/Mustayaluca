@@ -1,5 +1,13 @@
 # Mustayaluca for MediaPortal 1.39
 
+## Original project
+
+- Original repository: http://code.google.com/p/mustayaluca/
+- Original author(s): Psycho Reptile, Trevor, ltfearme, dlarge500 (started by macardi)
+- Licence: No licence file in the repository package; no licence is claimed. All rights remain with the authors.
+- This repository is an unofficial MediaPortal 1.39 port maintained by the
+  Mediaportal-Plugin-Team. All credit for the original work remains with its authors.
+
 Unofficial port of the **Mustayaluca** skin (Psycho Reptile, Trevor, ltfearme,
 dlarge500; based on the work started by macardi) to MediaPortal 1.39, x86 and x64.
 A 1920x1080 skin with a dark, modern design and fanart home layouts.
