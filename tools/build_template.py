@@ -41,16 +41,8 @@ def dependency(items: ET.Element, kind: str, minimum, maximum, warn_only: bool, 
     ET.SubElement(item, "Condition").text = "None"
 
 
-def original_sections() -> ET.Element:
-    with zipfile.ZipFile(ORIGINAL) as archive:
-        root = ET.fromstring(archive.read("MediaPortalExtension.xml"))
-    secs = copy.deepcopy(root.find("Sections"))
-    for param in secs.iter("SectionParam"):
-        if param.findtext("ValueType") == "File":
-            v = param.find("Value")
-            if v is not None:
-                v.text = ""
-    return secs
+def installer_sections() -> ET.Element:
+    return ET.parse(os.path.join(ROOT, "tools", "sections.xml")).getroot()
 
 
 def main() -> None:
@@ -77,7 +69,7 @@ def main() -> None:
     dependency(deps, "Installer", (1, 4, 0, 0), (1, 999, 999, 999), True, message)
     dependency(deps, "Skin", (1, 4, 0, 0), (1, 4, 0, 0), False, "Requires MP skin engine 1.4.0.0.")
 
-    root.append(original_sections())
+    root.append(installer_sections())
 
     general = ET.SubElement(root, "GeneralInfo")
     ET.SubElement(general, "Name").text = "Mustayaluca 0.6.3.4 (MP 1.39)"
